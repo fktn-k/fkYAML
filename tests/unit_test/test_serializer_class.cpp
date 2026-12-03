@@ -207,6 +207,21 @@ TEST_CASE("Serializer_StringNode") {
     REQUIRE(serialize(node_str_pair.first) == node_str_pair.second);
 }
 
+TEST_CASE("Serializer_DocumentMarkerStrings") {
+    const auto value = GENERATE(std::string("---"), std::string("..."));
+    const auto serialized = serialize(fkyaml::node(value));
+    REQUIRE(serialized == "\"" + value + "\"");
+    REQUIRE(fkyaml::node::deserialize(serialized).as_str() == value);
+
+    const auto sequence = fkyaml::node::sequence({value});
+    REQUIRE(serialize(sequence) == "- " + value + "\n");
+
+    const auto docs = fkyaml::node::deserialize_docs(serialize_docs({fkyaml::node(value), fkyaml::node(value)}));
+    REQUIRE(docs.size() == 2);
+    REQUIRE(docs[0].as_str() == value);
+    REQUIRE(docs[1].as_str() == value);
+}
+
 TEST_CASE("Serializer_StringNodeStartingWithDirectiveIndicatorInMapping") {
     const std::string yaml = "project: fkYAML\n"
                              "percent: %\n"

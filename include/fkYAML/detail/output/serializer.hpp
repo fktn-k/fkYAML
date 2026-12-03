@@ -805,6 +805,9 @@ private:
         if (s.empty()) {
             return false;
         }
+        if (m_current_indent == 0 && (s == "---" || s == "...")) {
+            return false;
+        }
 
         using string_type = typename BasicNodeType::string_type;
         if (s.find_first_of(" \t\n\r,[]{}") != string_type::npos) {
