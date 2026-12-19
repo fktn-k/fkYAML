@@ -90,7 +90,7 @@ I currently don't know the way in which the dependent commands, `lcov` and `genh
 Until such a way is found, I recommend you use WSL2 or other similar means where you can run a Linux environment on Windows.  
 If you have an idea to run those tools on the "pure" Windows platform, please open a discussion or a PR to share it with the other Windows users.  
 
-### 3. [`docs/mkdocs/docs/**.md`](https://github.com/fktn-k/fkYAML/tree/develop/docs/mkdocs/docs)
+### 3. [`docs/docs/**.md`](https://github.com/fktn-k/fkYAML/tree/develop/docs/docs)
 
 These files are the sources of the documentation from which [MkDocs](https://www.mkdocs.org/) generates the documentation. If you have added or changed a feature, please also add sufficient descriptions so that the documentation is kept up-to-date.  
 
@@ -98,10 +98,10 @@ Also, you can build & check the updated documentation on your local environment 
 
 ```bash
 cd path/to/fkYAML
-make -C docs/mkdocs serve
+make -C docs serve
 ```
 
-The commands above will automatically install all the dependencies using [Python venv](https://docs.python.org/3.10/library/venv.html) with the [`requirements.txt`](https://github.com/fktn-k/fkYAML/blob/develop/docs/mkdocs/requirements.txt) file. The generated documentation will be available by accessing http://127.0.0.1:8000/.
+The commands above will automatically install all the dependencies using [Python venv](https://docs.python.org/3.10/library/venv.html) with the [`requirements.txt`](https://github.com/fktn-k/fkYAML/blob/develop/docs/requirements.txt) file. The generated documentation will be available by accessing http://127.0.0.1:8000/.
 
 ### 4. Format source files
 
